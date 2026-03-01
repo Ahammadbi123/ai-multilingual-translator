@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Translator Engine</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+            background: #f4f6f9;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        select {
+            padding: 8px;
+            margin: 10px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            width: 60%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<h2>🎤 Voice-to-Voice Translation Engine</h2>
+
+<select id="language">
+    <option value="hi-IN">Hindi</option>
+    <option value="te-IN">Telugu</option>
+    <option value="es-ES">Spanish</option>
+   
+
+</select>
+
+<br>
+
+<button onclick="startRecognition()">Start Speaking</button>
+
+<div class="box">
+    <h3>📝 Recognized Text</h3>
+    <p id="recognized">---</p>
+</div>
+
+<div class="box">
+    <h3>🌍 Translated Text</h3>
+    <p id="translated">---</p>
+</div>
+
+<script>
+function startRecognition() {
+
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = async function(event) {
+
+        const speech = event.results[0][0].transcript;
+        document.getElementById("recognized").innerText = speech;
+
+        const langCode = document.getElementById("language").value;
+
+        // Map browser language codes to translator codes
+        const langMap = {
+            "hi-IN": "hi",
+            "te-IN": "te",
+            "es-ES": "es"
+            
+             };
+
+        const response = await fetch("/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                text: speech,
+                target: langMap[langCode]
+            })
+        });
+
+        const data = await response.json();
+        const translatedText = data.translated;
+
+        document.getElementById("translated").innerText = translatedText;
+     
+
+        // Speak translated text properly
+const utterance = new SpeechSynthesisUtterance(translatedText);
+
+const voices = window.speechSynthesis.getVoices();
+let selectedVoice = null;
+
+voices.forEach(voice => {
+    if (voice.lang.includes(langCode)) {
+        selectedVoice = voice;
+    }
+});
+
+if (selectedVoice) {
+    utterance.voice = selectedVoice;
+}
+
+utterance.lang = langCode;
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(utterance);
+    };
+}
+var u = new SpeechSynthesisUtterance("नमस्ते");
+u.lang = "hi-IN";
+speechSynthesis.speak(u);
+</script>
+
+</body>
+</html>

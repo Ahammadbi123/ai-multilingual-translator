@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Ai Translation Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #f4f6f9;
+        }
+
+        .layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #0f172a;
+            color: #fff;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: #38bdf8;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 20px 0 8px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+            color: #38bdf8;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content h1 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🌍 Real Time Multilingual Voice Translation System</h2>
+
+        <!-- CHATBOT MODULES -->
+        <div class="section-title"> AI INTELLIGENCE Chat Modules</div>
+        <a href="/translator">🎤 Voice-to-Voice Translation Engine</a>
+        
+
+        <!-- SYSTEM -->
+        <div class="section-title">System</div>
+        <a href="/profile">User Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h1>System Overview Architecture</h1>
+
+        <div class="welcome">
+            <h2>Welcome 👋</h2>
+            <p>This system enables real-time voice-to-voice multilingual communication
+                by integrating speech recognition, AI-based language translation,
+                and speech synthesis technologies.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3> 🎤 Speech Recognition</h3>
+                <p>Converts user voice input into text in real-time using
+                    advanced speech processing.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🌍 AI Translation Engine</h3>
+                <p> Translates recognized speech into the selected target
+                    language using AI-powered neural machine translation models.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🔊 Voice Synthesis</h3>
+                <p>Converts translated text into natural voice output
+                    for seamless multilingual communication.</p>
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

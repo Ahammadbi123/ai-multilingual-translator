@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+</head>
+<body style="text-align:center; font-family:Arial; padding:40px;">
+
+    <h2>👤 User Profile</h2>
+
+    <div style="background:white; padding:20px; width:40%; margin:auto; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+        <p><strong>Name:</strong> {{ user[0] }}</p>
+        <p><strong>Email:</strong> {{ user[1] }}</p>
+
+        <br>
+
+        <a href="/dashboard">
+            <button style="padding:10px 20px; background:#2563eb; color:white; border:none; border-radius:6px;">
+                Back to Dashboard
+            </button>
+        </a>
+
+    </div>
+
+</body>
+</html>

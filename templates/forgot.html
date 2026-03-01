@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Forgot Password</h2>
+        <p class="auth-subtitle">Enter your registered email</p>
+
+        <form method="post">
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email address" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Reset Password
+            </button>
+
+            {% if error %}
+            <p style="color:red; text-align:center; margin-top:12px;">
+                {{ error }}
+            </p>
+            {% endif %}
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

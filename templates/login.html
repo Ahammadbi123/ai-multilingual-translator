@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h2 class="register-title">Login</h2>
+
+        <form method="post">
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Password">
+
+<span onclick="togglePassword()">👁️</span>
+
+<script>
+function togglePassword() {
+  const p = document.getElementById("password");
+  p.type = p.type === "password" ? "text" : "password";
+}
+</script>
+
+            </div>
+
+            <button class="register-btn">Login</button>
+            <div class="or-divider">
+    <span>OR</span>
+</div>
+<a href="/login/google" class="google-btn">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+    <span>Continue with Google</span>
+</a>
+
+        <p class="login-link">
+            <a href="/forgot-password">Forgot Password?</a>
+
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
